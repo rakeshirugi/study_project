@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:munit="http://www.mulesoft.org/schema/mule/munit" xmlns:munit-tools="http://www.mulesoft.org/schema/mule/munit-tools"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xsi:schemaLocation="
+		http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+		http://www.mulesoft.org/schema/mule/munit http://www.mulesoft.org/schema/mule/munit/current/mule-munit.xsd
+		http://www.mulesoft.org/schema/mule/munit-tools  http://www.mulesoft.org/schema/mule/munit-tools/current/mule-munit-tools.xsd">
+	<munit:config name="implementation-test-suite.xml" />
+	<munit:test name="implementation-post-uklc-moveorder-flowTest" doc:id="d95f51a4-fe3c-4353-8a75-00548c0560e9" description="Test">
+		<munit:behavior >
+			<munit:set-event doc:name="Set Event" doc:id="b7873cee-d408-4fb6-957c-63fc712aace5" >
+				<munit:payload value="#[output application/json --- readUrl('classpath://moveOrderRequest.json')]" encoding="UTF-8" mediaType="application/json" />
+				<munit:attributes value="#[{ method : 'POST', headers: {sourceSystem: 'HTC', targetSystem: 'CI-UKLC-HTC'}}]" />
+			</munit:set-event>
+			<munit-tools:mock-when doc:name="Mock when" doc:id="e949a75b-848c-4316-8586-0bf6413d27d5" processor="http:request">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="UKLC Orders System API" attributeName="doc:name" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value="#[output application/json --- readUrl('classpath://responsePayload.json')]" mediaType="application/json" encoding="UTF-8" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to implementation-post-moveorder-flow" doc:id="0b2b2919-4964-491d-84cc-53fe8f70e939" name="implementation-post-moveorder-flow"/>
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="Assert that" doc:id="704eb940-e6bd-48dd-87dd-a4b9665a10bb" expression="#[payload]" is="#[MunitTools::notNullValue()]"/>
+		</munit:validation>
+	</munit:test>
+	
+	<munit:test name="implementation-post-juarez-moveorder-flowTest" doc:id="5a3a5f1e-4f20-4bfd-9d4e-fcc080bc2fe1" description="Test">
+		<munit:behavior >
+			<munit:set-event doc:name="Set Event" doc:id="42d294b7-7849-4163-88f1-a9c362de9203" >
+				<munit:payload value="#[output application/json --- readUrl('classpath://moveOrderRequest.json')]" encoding="UTF-8" mediaType="application/json" />
+				<munit:attributes value="#[{ method : 'POST', headers: {sourceSystem: 'ESM', targetSystem: 'CI-JLC-ESM'}}]" />
+			</munit:set-event>
+			<munit-tools:mock-when doc:name="Mock when" doc:id="a6178c90-bbd2-43d4-86dd-d1640d4dbf6b" processor="http:request">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="Juarez Orders System API" attributeName="doc:name" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value="#[output application/json --- readUrl('classpath://responsePayload.json')]" mediaType="application/json" encoding="UTF-8" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to implementation-post-moveorder-flow" doc:id="56c6c0d8-8c74-4726-a9e5-8f9e0cad26c5" name="implementation-post-moveorder-flow"/>
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="Assert that" doc:id="72263956-bc0b-441d-b9a3-7a89510d6981" expression="#[payload]" is="#[MunitTools::notNullValue()]"/>
+		</munit:validation>
+	</munit:test>
+	
+	<munit:test name="implementation-post-negative-moveorder-flowTest" doc:id="d910e812-d697-4de0-a97b-d3a6b5da6e67" description="Test">
+		<munit:behavior >
+			<munit:set-event doc:name="Set Event" doc:id="7b1a5fe2-4d58-4c2b-99fb-0d4e52db5fe7" >
+				<munit:payload value="#[output application/json --- readUrl('classpath://moveOrderRequest.json')]" encoding="UTF-8" mediaType="application/json" />
+				<munit:attributes value="#[{ method : 'POST', headers: {sourceSystem: '', targetSystem: ''}}]" />
+			</munit:set-event>
+		</munit:behavior>
+		<munit:execution >
+			<try doc:name="Try" doc:id="b565d9a4-9402-4010-b91f-fdb460c32cae" >
+				<flow-ref doc:name="Flow-ref to implementation-post-moveorder-flow" doc:id="76245061-010f-472e-9901-7daef18f73fb" name="implementation-post-moveorder-flow" />
+				<error-handler >
+					<on-error-continue enableNotifications="true" logException="true" doc:name="On Error Continue" doc:id="34ff911c-19b1-4317-9a1a-331614286dc7" type="BAD_REQUEST">
+						<logger level="INFO" doc:name="Logger" doc:id="c7d6b9c4-e649-4907-9645-467d48e79699" message='#["Invalid targetSystem in request"]'/>
+					</on-error-continue>
+				</error-handler>
+			</try>
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="Assert that" doc:id="1ba90831-7a9a-41d6-85fb-4ddf35b05bb2" expression="#[payload]" is="#[MunitTools::notNullValue()]"/>
+			<munit-tools:verify-call doc:name="Verify call" doc:id="18fee4fd-5456-4375-96f3-06e78c5cd298" processor="ee:transform">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="Invalid targetSystem" attributeName="doc:name" />
+				</munit-tools:with-attributes>
+			</munit-tools:verify-call>
+		</munit:validation>
+	</munit:test>
+	
+	<munit:test name="implementation-post-asctrac-moveorder-flowTest" doc:id="0ee01c13-9c03-4816-a8f4-45734adc7ce7" description="Test">
+		<munit:behavior>
+			<munit:set-event doc:name="Set Event" doc:id="8c46304d-3fbd-4f44-9137-4ef00a9bb354">
+				<munit:payload value="#[output application/json --- readUrl('classpath://moveOrderRequest.json')]" encoding="UTF-8" mediaType="application/json" />
+				<munit:attributes value="#[{ method : 'POST', headers: {sourceSystem: 'JVL', targetSystem: 'ASCT-WMS'}}]" />
+			</munit:set-event>
+			<munit-tools:mock-when doc:name="Mock when" doc:id="0d79665f-1b34-45a2-bca5-ca7379d7275f" processor="http:request">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="279143c7-82d6-49ea-aff2-9c60bee21dd0" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return>
+					<munit-tools:payload value="#[output application/json --- readUrl('classpath://responsePayload.json')]" mediaType="application/json" encoding="UTF-8" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution>
+			<flow-ref doc:name="Flow-ref to implementation-post-moveorder" doc:id="f580cbd2-0d38-476b-bad1-5f296d70b0ad" name="implementation-post-moveorder-flow" />
+		</munit:execution>
+		<munit:validation>
+			<munit-tools:assert-that doc:name="Assert that" doc:id="2828f4b4-009e-4e1d-aa63-7333a5fd6f08" expression="#[payload]" is="#[MunitTools::notNullValue()]" />
+		</munit:validation>
+	</munit:test>
+	<munit:test name="implementation-post-wms-moveorder-flowTest" doc:id="9db82229-e9d9-40d9-81e9-f39250240eaf" description="This tes case used to test success scenario for moverorder from  CDBSCVS ERP to WMS." timeOut="9999999">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="WMS Orders System API" doc:id="071a17ba-1740-4b20-92b6-304a31db13a6" processor="http:request">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="WMS Orders System API" attributeName="doc:name" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value="#[output application/json --- readUrl('classpath://responsePayload.json')]" mediaType="application/json" encoding="UTF-8" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<munit:set-event doc:name="Set Event" doc:id="4291f4da-2808-467d-8b56-000dcf31b646">
+				<munit:payload value="#[output application/json --- readUrl('classpath://moveOrderRequest.json')]" encoding="UTF-8" mediaType="application/json" />
+				<munit:attributes value="#[{ method : 'POST', headers: {orderType: 'moveOrder'}}]" />
+			</munit:set-event>
+			<flow-ref doc:name="Flow-ref to implementation-post-moveorder-flow" doc:id="c10f0499-e160-4e66-a984-3bb492c580ec" name="implementation-post-moveorder-flow"/>
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="Assert that" doc:id="7f42f28b-7f38-4a1b-a096-571eb6a7785f" expression="#[payload]" is="#[MunitTools::notNullValue()]"/>
+		</munit:validation>
+	</munit:test>
+</mule>

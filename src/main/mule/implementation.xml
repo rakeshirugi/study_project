@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<flow name="implementation-post-moveorder-flow" doc:id="7abf51aa-b85a-433d-b392-d0989c5a5afc">
+		<set-variable value="#[attributes.headers['x-correlation-id'] default correlationId]" doc:name="correlationId" doc:id="08eddf90-3f5b-4d1a-be14-71fc2e54b041" variableName="correlationId" />
+		<logger level="INFO" doc:name="Process Start" doc:id="35ce49be-266a-442d-91a3-d73e3cd238c6" message="PROCESS :: #[flow.name] :: STARTED :-: CORRELATIONID :: #[vars.correlationId] :-: sourceSystem :: #[attributes.headers.sourceSystem] :-: targetSystem :: #[attributes.headers.targetSystem] :-: REQUEST PAYLOAD :: #[payload]" category="com.cummins.esb"/>
+		<choice doc:name="Check targetSystem" doc:id="8e2346ab-ca38-46bb-b6c7-ad1291388744">
+			<when expression="#[(attributes.headers.targetSystem default '') contains ('UKLC')]" doc:id="f171355a-ec60-4276-936d-af46c4099942">
+				<logger level="INFO" doc:name="UKLC Flow Start" doc:id="b757b62f-a390-4f01-9d90-efb39b702b0f" message="PROCESS :: #[flow.name] :: STARTED :-: CORRELATIONID :: #[vars.correlationId] :-: UKLC MOVE ORDER" category="com.cummins.esb"/>
+				<http:request method="POST" doc:name="UKLC Orders System API" doc:id="881bb458-995c-4cd4-bff9-75713bed3cdb" url="${moveorder.uklcurl}" responseTimeout="${api.responseTimeout}">
+					<reconnect />
+					<http:headers><![CDATA[#[output application/java
+---
+{
+	"sourceSystem" : attributes.headers.sourceSystem,
+	"targetSystem" : attributes.headers.targetSystem
+}]]]></http:headers>
+				</http:request>
+				<logger level="INFO" doc:name="UKLC Flow End" doc:id="29e0bad6-4a86-4d0a-8740-6ab232c5686b" message="PROCESS :: #[flow.name] :: COMPLETED :-: CORRELATIONID :: #[vars.correlationId] :-: UKLC MOVE ORDER" category="com.cummins.esb"/>
+			</when>
+			<when expression="#[(attributes.headers.targetSystem default '') contains ('JLC')]" doc:id="2e55d7bf-2fd8-4e27-b8dd-dbfa77de46c5">
+				<logger level="INFO" doc:name="JLC Flow Start" doc:id="5d901ea5-6240-42a0-967c-09d841d40fdd" message="PROCESS :: #[flow.name] :: STARTED :-: CORRELATIONID :: #[vars.correlationId] :-: JLC MOVE ORDER" category="com.cummins.esb"/>
+				<http:request method="POST" doc:name="Juarez Orders System API" doc:id="da90f50e-a68f-4c7b-99ff-ccfbbdf5c1bc" url="${moveorder.juarezurl}" responseTimeout="${api.responseTimeout}">
+					<reconnect />
+					<http:headers><![CDATA[#[output application/java
+---
+{
+	"sourceSystem" : attributes.headers.sourceSystem,
+	"targetSystem" : attributes.headers.targetSystem
+}]]]></http:headers>
+				</http:request>
+				<logger level="INFO" doc:name="JLC Flow End" doc:id="d8ccb839-4454-4e78-a48c-de268d358d34" message="PROCESS :: #[flow.name] :: COMPLETED :-: CORRELATIONID :: #[vars.correlationId] :-: JLC MOVE ORDER" category="com.cummins.esb"/>
+			</when>
+			<when expression="#[(attributes.headers.targetSystem default '') contains ('ILC')]" doc:id="de517cbc-7bcd-40b2-958c-faaa5acb10b3">
+				<logger level="INFO" doc:name="ILC Flow Start" doc:id="af444b0a-7400-4e8a-9fd0-5d19be4ebf8c" message="PROCESS :: #[flow.name] :: STARTED :-: CORRELATIONID :: #[vars.correlationId] :-: ILC MOVE ORDER" category="com.cummins.esb"/>
+				<http:request method="POST" doc:name="ILC Orders System API" doc:id="7789141a-3760-47d0-9b44-4bb443cf730c" url="${moveorder.ilcurl}" responseTimeout="${api.responseTimeout}">
+					<reconnect />
+					<http:headers><![CDATA[#[output application/java
+---
+{
+	"sourceSystem" : attributes.headers.sourceSystem,
+	"targetSystem" : attributes.headers.targetSystem
+}]]]></http:headers>
+				</http:request>
+				<logger level="INFO" doc:name="ILC Flow End" doc:id="ecc0be2e-aea9-4566-afcc-a17c552a76af" message="PROCESS :: #[flow.name] :: COMPLETED :-: CORRELATIONID :: #[vars.correlationId] :-: ILC MOVE ORDER" category="com.cummins.esb"/>
+			</when>
+			<when expression="#[(attributes.headers.targetSystem default '') contains ('CSLC')]" doc:id="6cf16212-2f0e-48b5-baa6-b6b29910339a">
+				<logger level="INFO" doc:name="CSLC Flow Start" doc:id="1be79768-c28c-4540-a279-3b1b3927134d" message="PROCESS :: #[flow.name] :: STARTED :-: CORRELATIONID :: #[vars.correlationId] :-: CSLC MOVE ORDER" category="com.cummins.esb"/>
+				<http:request method="POST" doc:name="TAServices Orders System API" doc:id="4176626f-e08d-4220-8006-588405000a67" url="${moveorder.taservicesurl}" responseTimeout="${api.responseTimeout}">
+					<reconnect />
+					<http:headers><![CDATA[#[output application/java
+---
+{
+	"sourceSystem" : attributes.headers.sourceSystem,
+	"targetSystem" : attributes.headers.targetSystem
+}]]]></http:headers>
+				</http:request>
+				<logger level="INFO" doc:name="CSLC Flow End" doc:id="f3913eb4-d724-4d41-a97a-bb2a11d7a939" message="PROCESS :: #[flow.name] :: COMPLETED :-: CORRELATIONID :: #[vars.correlationId] :-: CSLC MOVE ORDER" category="com.cummins.esb"/>
+			</when>
+			<when expression="#[attributes.headers.targetSystem == p('targetSystem.Janesville')]">
+				<logger level="INFO" doc:name="ASCTrac Flow Start" doc:id="0e10c8b9-ad54-4921-897f-f777b66809b2" message="PROCESS :: #[flow.name] :: STARTED :-: CORRELATIONID :: #[vars.correlationId] :-: ASCTRAC MOVE ORDER" category="com.cummins.esb"/>
+				<http:request method="POST" doc:name="ASCTrac MoveOrders System API" doc:id="279143c7-82d6-49ea-aff2-9c60bee21dd0" url="${moveorder.janesvilleurl}" responseTimeout="${api.responseTimeout}">
+					<reconnect frequency="${moveorder.retry.frequency}" count="${moveorder.retry.interval}"/>
+					<http:headers><![CDATA[#[output application/java
+---
+{
+	"sourceSystem" : attributes.headers.sourceSystem,
+	"targetSystem" : attributes.headers.targetSystem
+}]]]></http:headers>
+				</http:request>
+				<logger level="INFO" doc:name="ASCTrac Flow End" doc:id="e0ccc39d-3f6b-40d5-9d99-436959da7007" message="PROCESS :: #[flow.name] :: COMPLETED :-: CORRELATIONID :: #[vars.correlationId] :-: ASCTRAC MOVE ORDER" category="com.cummins.esb"/>
+			</when>
+			<when expression='#[((attributes.headers.sourceSystem == "CCEC") and (attributes.headers.targetSystem == "CPG"))]'>
+				<logger level="INFO" doc:name="CPG Flow Start" doc:id="20f67788-1c15-434c-be05-f05454e51c4a" message="PROCESS :: #[flow.name] :: STARTED :-: CORRELATIONID :: #[vars.correlationId] :-: CPG MOVE ORDER" category="com.cummins.esb"/>
+				<http:request method="POST" doc:name="CPG MoveOrders System API" doc:id="9a5626ff-bffb-414f-a903-125d670b480f" url="${moveorder.cpgurl}" responseTimeout="${api.responseTimeout}"/>
+				<logger level="INFO" doc:name="CPG Flow End" doc:id="e78f8212-ea7b-4803-86ab-2960656bb678" message="PROCESS :: #[flow.name] :: COMPLETED :-: CORRELATIONID :: #[vars.correlationId] :-: CPG MOVE ORDER" category="com.cummins.esb"/>
+			</when>
+			<when expression='#[((attributes.headers.sourceSystem == "EWM") and (attributes.headers.targetSystem == "CES"))]'>
+				<logger level="INFO" doc:name="CES Flow Start" doc:id="f655274b-e1fc-409e-97be-673b21be9bc2" message="PROCESS :: #[flow.name] :: STARTED :-: CORRELATIONID :: #[vars.correlationId] :-: CES MOVE ORDER" category="com.cummins.esb"/>
+				<http:request method="POST" doc:name="CES MoveOrders System API" doc:id="db933e56-bf68-41a6-9c08-db2276638327" url="${moveorder.cesurl}" responseTimeout="${api.responseTimeout}">
+					<reconnect frequency="${moveorder.retry.frequency}" count="${moveorder.retry.interval}"/>
+				</http:request>
+				<logger level="INFO" doc:name="CES Flow End" doc:id="4bb5421e-3706-461e-94d9-ff53e30b10a6" message="PROCESS :: #[flow.name] :: COMPLETED :-: CORRELATIONID :: #[vars.correlationId] :-: CES MOVE ORDER" category="com.cummins.esb"/>
+			</when>
+			<when expression='#[((attributes.headers.sourceSystem == "CES") and (attributes.headers.targetSystem == "EWM"))]'>
+				<logger level="INFO" doc:name="EWM Flow Start" doc:id="501fe8aa-5e7e-4417-b5d7-f4937a887cdc" message="PROCESS :: #[flow.name] :: STARTED :-: CORRELATIONID :: #[vars.correlationId] :-: EWM MOVE ORDER" category="com.cummins.esb"/>
+				<http:request method="POST" doc:name="EWM MoveOrders System API" doc:id="9e05a052-766e-407d-b328-a01e8d550e30" url="${moveorder.ewmurl}" responseTimeout="${api.responseTimeout}"/>
+				<logger level="INFO" doc:name="EWM Flow End" doc:id="442b2b1b-d795-4da8-b35b-0348c9e530fc" message="PROCESS :: #[flow.name] :: COMPLETED :-: CORRELATIONID :: #[vars.correlationId] :-: EWM MOVE ORDER" category="com.cummins.esb"/>
+			</when>
+			<when expression='#[(upper(attributes.headers.orderType) == "MOVEORDER") and (attributes.headers.sourceSystem == "CDBSCVS-ERP") and (attributes.headers.targetSystem == "CDBS-WMS")]'>
+				<logger level="INFO" doc:name="CDBS WMS Flow Start" doc:id="fb869e7d-4ce3-4ce3-8b1e-1293829ea8fe" message="PROCESS :: #[flow.name] :: STARTED :-: CORRELATIONID :: #[vars.correlationId] :-: CDBS WMS MOVE ORDER" category="com.cummins.esb"/>
+				<ee:transform doc:name="CDBS WMS SYS API Format" doc:id="e0d1e7e7-72ee-4996-b793-87d914e39bc3">
+					<ee:message>
+						<ee:set-payload resource="dwl/cdbs_wms_request_format.dwl" />
+					</ee:message>
+				</ee:transform>
+				<http:request method="POST" doc:name="CDBS WMS Orders System API" doc:id="ebd1f704-b7d1-4a2b-bcec-75ff3cc3684f" url="${moveorder.cdbswmsurl}" responseTimeout="${api.cdbswmsResponseTimeout}">
+					<http:headers><![CDATA[#[output application/java
+---
+{
+	"orderType" : attributes.headers.orderType
+}]]]></http:headers>
+				</http:request>
+				<logger level="INFO" doc:name="CDBS WMS Flow End" doc:id="133e5ab9-2f47-48f4-85a3-d7b139c502c2" message="PROCESS :: #[flow.name] :: COMPLETED :-: CORRELATIONID :: #[vars.correlationId] :-: CDBS WMS MOVE ORDER" category="com.cummins.esb"/>
+			</when>
+			<otherwise>
+				<ee:transform doc:name="Invalid targetSystem" doc:id="f79f0170-6f16-4e6a-a4ac-177c77841efc">
+					<ee:message>
+						<ee:set-payload><![CDATA[%dw 2.0
+output application/json
+---
+{
+	MessageIdentifier: vars.correlationId default correlationId,
+	ReturnCode: 400,
+	ReturnCodeDescription: "Bad Request",
+	Status: "ERROR",
+	Message: "Invalid targetSystem in request",
+	MessageType: "E"
+}]]></ee:set-payload>
+					</ee:message>
+					<ee:variables>
+						<ee:set-variable variableName="httpStatus"><![CDATA[%dw 2.0
+output application/java
+---
+400]]></ee:set-variable>
+					</ee:variables>
+				</ee:transform>
+			</otherwise>
+		</choice>
+		<logger level="INFO" doc:name="Process End" doc:id="a459ec27-faef-4172-9013-4ffa4938b708" message="PROCESS :: #[flow.name] :: COMPLETED :-: CORRELATIONID :: #[vars.correlationId] :-: RESPONSE PAYLOAD :: #[payload]" category="com.cummins.esb"/>
+		<error-handler ref="sync-error-handler-with-propagate-option" />
+	</flow>
+</mule>

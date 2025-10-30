@@ -1,0 +1,60 @@
+#%RAML 1.0 Trait
+headers:
+  Authorization:
+    description: |
+      Used to send a valid OAuth 2 access token. Do not use with the "access_token" query. string parameter.
+    type: string   
+  client_id:
+    description: |
+      Used to send a valid anypoint platform client id.
+    type: string   
+  client_secret:
+    description: |
+      Used to send a valid anypoint platform client secret.
+    type: string 
+responses:
+  400:
+    description: Bad Request
+    body:
+      application/json:
+        type: !include /exchange_modules/8e812528-9b77-4b52-9aed-a021d06a4791/commonresponseheader/1.0.1/commonresponseheader.raml
+  401:
+    description: Unauthorized
+    body:
+      application/json:
+        type: !include /exchange_modules/8e812528-9b77-4b52-9aed-a021d06a4791/commonresponseheader/1.0.1/commonresponseheader.raml
+  403:
+    description: Forbidden
+    body:
+      application/json:
+        type: !include /exchange_modules/8e812528-9b77-4b52-9aed-a021d06a4791/commonresponseheader/1.0.1/commonresponseheader.raml
+  404:
+    description: Resource Not Found
+    body:
+      application/json:
+        type: !include /exchange_modules/8e812528-9b77-4b52-9aed-a021d06a4791/commonresponseheader/1.0.1/commonresponseheader.raml
+  405:
+    description: Method Not Allowed
+    body:
+      application/json:
+        type: !include /exchange_modules/8e812528-9b77-4b52-9aed-a021d06a4791/commonresponseheader/1.0.1/commonresponseheader.raml
+  406:
+    description: Not acceptable
+    body:
+      application/json:
+        type: !include /exchange_modules/8e812528-9b77-4b52-9aed-a021d06a4791/commonresponseheader/1.0.1/commonresponseheader.raml
+  415:
+    description: Unsupported Media Type
+    body:
+      application/json:
+        type: !include /exchange_modules/8e812528-9b77-4b52-9aed-a021d06a4791/commonresponseheader/1.0.1/commonresponseheader.raml
+  500:
+    description: Internal System Error
+    body:
+      application/json:
+        type: !include /exchange_modules/8e812528-9b77-4b52-9aed-a021d06a4791/commonresponseheader/1.0.1/commonresponseheader.raml
+  501:
+    description: Not implemented
+    body:
+      application/json:
+        type: !include /exchange_modules/8e812528-9b77-4b52-9aed-a021d06a4791/commonresponseheader/1.0.1/commonresponseheader.raml

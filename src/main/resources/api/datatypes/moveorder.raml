@@ -1,0 +1,78 @@
+#%RAML 1.0 DataType
+type: object
+properties:
+  headers?:
+    type: object
+    properties:
+      orderNumber?: string | number | nil
+      orderDescription?: string | number | nil
+      orderTransactionType?: string | number | nil
+      orgCode?: string | number | nil
+      transactionMode?: string | number | nil
+      transactionId?: string | number | nil
+      orderType?: string | number | nil
+      receivingDock?: string | number | nil
+      kitTypeName?: string | number | nil
+      requestType?: string | number | nil
+      soldToCustId?: string | number | nil
+      shipToCustId?: string | number | nil
+      orderNeedByDate?: string | number | nil
+      statusFlag?: string | number | nil
+      shipToCustomer?: string | number | nil
+      routeToCustomer?: string | number | nil
+      billToCustomer?: string | number | nil
+      billToCustomerAddrId?: string | number | nil
+      deliveryNumber?: string | number | nil
+      notes?:
+        type: array
+        items:
+          properties:
+            orderNumber?: string | number | nil
+            lineNumber?: string | number | nil
+            text?: string | number | nil
+            type?: string | number | nil
+      lines?:
+        type: array
+        items:
+          properties:
+            itemName?: string | number | nil
+            itemDescription?: string | number | nil
+            fromsSubInventory?: string | number | nil
+            toSubInventory?: string | number | nil
+            reference?: string | number | nil
+            orderLineNumber?: string | number | nil
+            partNumber?: string | number | nil
+            customerPartNumber?: string | number | nil
+            orderedQuantity?: string | number | nil
+            unitOfMeasure?: string | number | nil
+            orderNeedByDate?: string | number | nil
+            subInventory?: string | number | nil
+            locator?: string | number | nil
+            zone?: string | number | nil
+            sequenceNumber?: string | number | nil
+            assemblyNumber?: string | number | nil
+            assemblySerialNumber?: string | number | nil
+            slotNumber?: string | number | nil
+            containerType?: string | number | nil
+            creationDate?: string | number | nil
+            certificationNumber?: string | number | nil
+            lineTransactionType?: string | number | nil
+            projectNumber?: string | number | nil
+            jobNumber?: string | number | nil
+            earlyShipDate?: string | number | nil
+            earlyDeliveryDate?: string | number | nil
+            lateShipDate?: string | number | nil
+            lateDeliveryDate?: string | number | nil
+            hostOriginalOrderQty?: string | number | nil
+            marriedCode?: string | number | nil
+            cancelledFlag?: string | number | nil
+            inventoryStatusProgression?: string | number | nil
+            carrierCode?: string | number | nil
+            allocationProfile?: string | number | nil
+            serialNumber?: string | number | nil
+            lotNumber?: string | number | nil
+            pickGroup1?: string | number | nil
+            pickGroup2?: string | number | nil
+            pickGroup3?: string | number | nil
+            pickGroup4?: string | number | nil
+            btoDeliveryCode?: string | number | nil

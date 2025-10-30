@@ -1,0 +1,66 @@
+{
+  "header": {
+    "orderNumber": "7757487",
+    "orderDescription": "Retest auto-issue",
+    "orderTransactionType": "Move Order Transfer",
+    "orgCode": "HTC",
+    "transactionMode": "CREATE",
+    "transactionId": 202101273597,
+    "orderType": "S",
+    "receivingDock": "P",
+    "kitTypeName": "123",
+    "requestType": "SEQ",
+    "soldToCustId": "CESMP",
+    "shipToCustId": "CESMP",
+    "notes": [
+      {
+        "orderNumber": "3976666",
+        "lineNumber": null,
+        "text": null,
+        "type": null
+      }
+    ],
+    "lines": [
+      {
+        "orderLineNumber": 1,
+        "partNumber": "3649550",
+        "orderedQuantity": 1,
+        "unitOfMeasure": "EA",
+        "orderNeedByDate": "27-JAN-2021 00:00:00",
+        "subInventory": "123",
+        "locator": "123",
+        "zone": "123",
+        "sequenceNumber": "123",
+        "assemblyNumber": "123",
+        "assemblySerialNumber": "123",
+        "slotNumber": "123",
+        "containerType": "123",
+        "creationDate": "27-JAN-2021 17:40:28",
+        "certificationNumber": "123",
+        "lineTransactionType": "CREATE",
+        "projectNumber": "123",
+        "jobNumber": "123"
+      },
+      {
+        "orderLineNumber": 2,
+        "partNumber": "3649551",
+        "orderedQuantity": 2,
+        "unitOfMeasure": "EA",
+        "orderNeedByDate": "27-JAN-2021 00:00:00",
+        "subInventory": "",
+        "locator": "",
+        "zone": "",
+        "sequenceNumber": "",
+        "assemblyNumber": "",
+        "assemblySerialNumber": "",
+        "slotNumber": "",
+        "containerType": "",
+        "creationDate": "27-JAN-2021 17:40:28",
+        "certificationNumber": "",
+        "lineTransactionType": "CREATE",
+        "projectNumber": "123",
+        "jobNumber": "123"
+      }
+    ]
+  }
+}

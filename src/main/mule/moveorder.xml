@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:apikit="http://www.mulesoft.org/schema/mule/mule-apikit" xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd http://www.mulesoft.org/schema/mule/mule-apikit http://www.mulesoft.org/schema/mule/mule-apikit/current/mule-apikit.xsd 
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<flow name="moveorder-main">
+		<http:listener config-ref="MULE_HTTPS_Listener_config" path="${api.path}">
+			<http:response statusCode="#[vars.httpStatus default 200]">
+				<http:headers><![CDATA[#[output application/java
+---
+{
+	"x-application-name" : "Mulesoft"
+}]]]></http:headers>
+			</http:response>
+			<http:error-response statusCode="#[vars.httpStatus default 500]">
+				<http:body><![CDATA[#[payload]]]></http:body>
+				<http:headers><![CDATA[#[output application/java
+---
+{
+	"x-application-name" : "Mulesoft"
+}]]]></http:headers>
+			</http:error-response>
+		</http:listener>
+		<apikit:router config-ref="moveorder-config" />
+			<error-handler>
+				<on-error-continue enableNotifications="true" logException="true" doc:name="On Error Continue" doc:id="c593f3ca-82e1-44b8-8189-2ef57beff3a6" type="ANY">
+					<ee:transform doc:name="Error Response" doc:id="a4a2407a-850a-495c-9b0f-19ff2fd5b098">
+						<ee:message >
+							<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+var errCode = if(not isEmpty(error.errorType))
+	if((error.errorType.namespace ++ ":" ++ error.errorType.identifier) == "APIKIT:BAD_REQUEST") 400
+	else if((error.errorType.namespace ++ ":" ++ error.errorType.identifier) == "APIKIT:NOT_FOUND") 404
+	else if((error.errorType.namespace ++ ":" ++ error.errorType.identifier) == "APIKIT:METHOD_NOT_ALLOWED") 405
+	else if((error.errorType.namespace ++ ":" ++ error.errorType.identifier) == "APIKIT:NOT_ACCEPTABLE") 406
+	else if((error.errorType.namespace ++ ":" ++ error.errorType.identifier) == "APIKIT:UNSUPPORTED_MEDIA_TYPE") 415
+	else if((error.errorType.namespace ++ ":" ++ error.errorType.identifier) == "APIKIT:NOT_IMPLEMENTED") 501
+	else error.muleMessage.typedAttributes.statusCode default 500
+else
+	error.muleMessage.typedAttributes.statusCode default 500
+---
+if (error.errorMessage.payload is Object)
+({
+	MessageIdentifier: error.errorMessage.payload.MessageIdentifier default correlationId,
+	ReturnCode: error.errorMessage.payload.ReturnCode default 500,
+	ReturnCodeDescription: error.errorMessage.payload.ReturnCodeDescription default error.description,
+	Status: "ERROR",
+	Message: error.errorMessage.payload.Message default error.description,
+	MessageType: "E"
+})
+else
+({	
+	MessageIdentifier: vars.correlationId default correlationId,
+	ReturnCode: errCode default 500,
+	ReturnCodeDescription: error.description,
+	Status: "ERROR",
+	Message: error.description,
+	MessageType: "E"
+})]]></ee:set-payload>
+					</ee:message>
+					<ee:variables >
+						<ee:set-variable variableName="httpStatus" ><![CDATA[%dw 2.0
+output application/java
+---
+if(not isEmpty(error.errorType))
+	if((error.errorType.namespace ++ ":" ++ error.errorType.identifier) == "APIKIT:BAD_REQUEST") 400
+	else if((error.errorType.namespace ++ ":" ++ error.errorType.identifier) == "APIKIT:NOT_FOUND") 404
+	else if((error.errorType.namespace ++ ":" ++ error.errorType.identifier) == "APIKIT:METHOD_NOT_ALLOWED") 405
+	else if((error.errorType.namespace ++ ":" ++ error.errorType.identifier) == "APIKIT:NOT_ACCEPTABLE") 406
+	else if((error.errorType.namespace ++ ":" ++ error.errorType.identifier) == "APIKIT:UNSUPPORTED_MEDIA_TYPE") 415
+	else if((error.errorType.namespace ++ ":" ++ error.errorType.identifier) == "APIKIT:NOT_IMPLEMENTED") 501
+	else error.muleMessage.typedAttributes.statusCode default 500
+else
+	error.muleMessage.typedAttributes.statusCode default 500]]></ee:set-variable>
+					</ee:variables>
+				</ee:transform>
+			</on-error-continue>
+		</error-handler>
+	</flow>
+	<flow name="get:\heartbeat:moveorder-config">
+		<ee:transform doc:name="Heartbeat Response" doc:id="d59acb2f-3690-44ef-bddd-74633760d7bc" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+{
+	applicationName: app.name,
+	region: p('mule.env'),
+	status: "RUNNING"
+}]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+	</flow>
+	<flow name="post:\:application\json:moveorder-config">
+		<flow-ref doc:name="POST : MoveOrder" doc:id="d6e1b5a7-8213-43fc-8ec7-17ff0ef11fac" name="implementation-post-moveorder-flow"/>
+	</flow>
+</mule>

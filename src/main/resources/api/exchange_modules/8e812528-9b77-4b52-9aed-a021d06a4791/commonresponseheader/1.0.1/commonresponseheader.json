@@ -1,0 +1,7 @@
+{
+    "MessageIdentifier": "Identifier from MW",
+    "ReturnCode": "<MessageCode>",
+    "ReturnCodeDescription": "<Message Description>",
+    "Status": "SUCCESS",
+    "MessageType": "<Message Type>"
+  }

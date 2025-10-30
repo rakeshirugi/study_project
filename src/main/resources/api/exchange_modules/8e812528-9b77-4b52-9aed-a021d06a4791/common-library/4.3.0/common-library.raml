@@ -1,0 +1,17 @@
+#%RAML 1.0 Library
+usage: This is a common library raml
+securitySchemes:
+  oauth2: !include security/oauth2.raml   
+traits:
+  common-trait: !include traits/cummins_common.raml    
+resourceTypes:
+  heartbeat:
+    get:
+      responses:
+              200:
+                body:
+                  application/json:
+                    example: 
+                      !include examples/eg_heartbeat.json             
+
+

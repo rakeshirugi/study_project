@@ -1,0 +1,24 @@
+api:
+  path: "/cmi/om/moveorder/*"
+  autodiscoveryId: "17776283"
+  responseTimeout: "30000"
+  cdbswmsResponseTimeout: "54000"
+
+
+targetSystem:
+  Janesville: "ASCT-WMS"
+
+
+moveorder:
+  cpgurl: "https://api-cn-prdnf-aw-in.cummins.com.cn/cpg/moveorders/v1/"
+  cesurl: "https://api-ue-prodnf7-aw-in.cummins.com/ces/moveorders/v1/confirmation"
+  ewmurl: "https://api-ue-prodnf7-aw-in.cummins.com/ewm/moveorders/v1/create"
+  cdbswmsurl: "https://api-ue-prodnf7-aw-in.cummins.com/cdbswms/orders/v1/"
+  uklcurl: "https://api-ue-prodnf5-aw-in.cummins.com/uklc/moveorder"
+  ilcurl: "https://api-ue-prodnf7-aw-in.cummins.com/ilc/wms/orders/v1/moveorder"
+  juarezurl: "https://api-ue-prodnf2-aw-in.cummins.com/juarez/wms/orders/v1/moveorder"
+  taservicesurl: "https://api-ue-prodnf8-aw-in.cummins.com/taservices/wms/orders/v1/moveorder"
+  janesvilleurl: "https://api-ue-prodnf2-aw-in.cummins.com/asctrac/wms/moveorders/v1/replenishment"
+  retry:
+    frequency: "2000"
+    interval: "2"

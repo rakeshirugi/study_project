@@ -1,0 +1,47 @@
+#%RAML 1.0 Trait
+responses:
+  400:
+    description: Bad Request
+    body:
+      application/json:
+        type: !include /exchange_modules/8e812528-9b77-4b52-9aed-a021d06a4791/commonresponseheader/1.0.1/commonresponseheader.raml
+  401:
+    description: Unauthorized
+    body:
+      application/json:
+        type: !include /exchange_modules/8e812528-9b77-4b52-9aed-a021d06a4791/commonresponseheader/1.0.1/commonresponseheader.raml
+  403:
+    description: Forbidden
+    body:
+      application/json:
+        type: !include /exchange_modules/8e812528-9b77-4b52-9aed-a021d06a4791/commonresponseheader/1.0.1/commonresponseheader.raml
+  404:
+    description: Resource Not Found
+    body:
+      application/json:
+        type: !include /exchange_modules/8e812528-9b77-4b52-9aed-a021d06a4791/commonresponseheader/1.0.1/commonresponseheader.raml
+  405:
+    description: Method Not Allowed
+    body:
+      application/json:
+        type: !include /exchange_modules/8e812528-9b77-4b52-9aed-a021d06a4791/commonresponseheader/1.0.1/commonresponseheader.raml
+  406:
+    description: Not acceptable
+    body:
+      application/json:
+        type: !include /exchange_modules/8e812528-9b77-4b52-9aed-a021d06a4791/commonresponseheader/1.0.1/commonresponseheader.raml
+  415:
+    description: Unsupported Media Type
+    body:
+      application/json:
+        type: !include /exchange_modules/8e812528-9b77-4b52-9aed-a021d06a4791/commonresponseheader/1.0.1/commonresponseheader.raml
+  500:
+    description: Internal System Error
+    body:
+      application/json:
+        type: !include /exchange_modules/8e812528-9b77-4b52-9aed-a021d06a4791/commonresponseheader/1.0.1/commonresponseheader.raml
+  501:
+    description: Not implemented
+    body:
+      application/json:
+        type: !include /exchange_modules/8e812528-9b77-4b52-9aed-a021d06a4791/commonresponseheader/1.0.1/commonresponseheader.raml

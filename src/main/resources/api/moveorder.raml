@@ -1,0 +1,38 @@
+#%RAML 1.0
+title: moveorder
+version: v1
+
+baseUri: https://{loadbalancer}.cummins.com/cmi/om/moveorder
+
+baseUriParameters:
+  loadbalancer:
+    enum: [api]
+
+description: This Process API enables the capability to establish moveorder integrations
+
+uses:
+  lib: exchange_modules/8e812528-9b77-4b52-9aed-a021d06a4791/common-library/4.3.0/common-library.raml
+
+types:
+  CommonResponseHeader: !include exchange_modules/8e812528-9b77-4b52-9aed-a021d06a4791/commonresponseheader/1.0.1/commonresponseheader.raml
+
+/:
+  post:
+    headers:
+      sourceSystem?: string | nil
+      targetSystem?: string | nil
+      orderType?: string | nil
+    body:
+      application/json:
+        type: !include datatypes/moveorder.raml
+        example: !include examples/moveorder.json
+    responses:
+      200:
+        description: Success
+        body:
+          application/json:
+            type: CommonResponseHeader
+            example: !include exchange_modules/8e812528-9b77-4b52-9aed-a021d06a4791/commonresponseheader/1.0.1/commonresponseheader.json
+
+/heartbeat:
+  type: lib.heartbeat
